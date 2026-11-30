@@ -407,7 +407,7 @@
                 {
                     "type" : "git",
                     "url" : "https://github.com/libvips/libvips.git",
-                    "commit" : "666222d8e1e0dcb2f3940ffcbffcb7b05beb4ddc"
+                    "commit" : "137905684a6826c2a52430a5e513f87f52c524a6"
                 }
             ]
         },
@@ -440,7 +440,7 @@
                 {
                     "type" : "git",
                     "url" : "https://github.com/jcupitt/nip4.git",
-                    "commit" : "0f1423a173e4c2e0254fc6e6edd8af4a8e4be98a"
+                    "commit" : "d1b101ff25f10efc4b6d6e96a41642572cb0e8f4"
                 }
             ]
         }
