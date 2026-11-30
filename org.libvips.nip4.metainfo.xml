@@ -58,6 +58,18 @@
 
   <releases>
 
+    <release version="9.2.3" date="2026-11-30">
+      <description>
+        <p>
+
+		This version adds support for libvips 8.19 final, including
+		updated CICP and updated RAW support. Argument parsing is
+		better, and VipsBlob is a first-class object.
+
+        </p>
+      </description>
+    </release>
+
     <release version="9.2.1" date="2026-10-01">
       <description>
         <p>

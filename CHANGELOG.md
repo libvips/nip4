@@ -1,5 +1,9 @@
 ## master
 
+## 9.2.3 2026/11/30
+
+- more small fixes for libvips 8.19
+
 ## 9.2.2 2026/11/25
 
 - better arg parsing [wacklefluff]
