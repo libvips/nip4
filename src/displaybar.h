@@ -41,7 +41,7 @@ typedef struct _ViewSettings {
 	int page;
 	gboolean falsecolour;
 	gboolean log;
-	gboolean icc;
+	gboolean colour_managed;
 	gboolean active;
 	TilecacheBackground background;
 } ViewSettings;

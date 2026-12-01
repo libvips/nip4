@@ -50,7 +50,7 @@ enum {
 	PROP_PAGE,
 	PROP_FALSECOLOUR,
 	PROP_LOG,
-	PROP_ICC,
+	PROP_COLOUR_MANAGED,
 	PROP_ACTIVE,
 	PROP_LOADED,
 	PROP_VISIBLE,
@@ -69,6 +69,17 @@ enum {
 };
 
 static guint tilesource_signals[SIG_LAST] = { 0 };
+
+// copy-paste from libvips since it's not part of the API
+static gboolean
+image_is_cicp(VipsImage *image)
+{
+    return
+        vips_image_get_typeof(image, VIPS_META_CICP_COLOUR_PRIMARIES) &&
+        vips_image_get_typeof(image, VIPS_META_CICP_TRANSFER_CHARACTERISTICS) &&
+        vips_image_get_typeof(image, VIPS_META_CICP_MATRIX_COEFFICIENTS) &&
+        vips_image_get_typeof(image, VIPS_META_CICP_FULL_RANGE_FLAG);
+}
 
 static void
 tilesource_dispose(GObject *object)
@@ -703,9 +714,17 @@ tilesource_rgb(Tilesource *tilesource, VipsImage *in)
 	/* Colour management to srgb.
 	 */
 	if (tilesource->active &&
-		tilesource->icc) {
-		if (vips_icc_transform(image, &x, "srgb", NULL))
-			return NULL;
+		tilesource->colour_managed) {
+		/* CICP take priority.
+		 */
+		if (image_is_cicp(image)) {
+			if (vips_CICP2scRGB(image, &x, NULL))
+				return NULL;
+		}
+		else {
+			if (vips_icc_transform(image, &x, "srgb", NULL))
+				return NULL;
+		}
 		VIPS_UNREF(image);
 		image = x;
 	}
@@ -911,8 +930,8 @@ tilesource_property_name(guint prop_id)
 		return "LOG";
 		break;
 
-	case PROP_ICC:
-		return "ICC";
+	case PROP_COLOUR_MANAGED:
+		return "COLOUR_MANAGED";
 		break;
 
 	case PROP_ACTIVE:
@@ -1085,10 +1104,10 @@ tilesource_set_property(GObject *object,
 		}
 		break;
 
-	case PROP_ICC:
+	case PROP_COLOUR_MANAGED:
 		b = g_value_get_boolean(value);
-		if (tilesource->icc != b) {
-			tilesource->icc = b;
+		if (tilesource->colour_managed != b) {
+			tilesource->colour_managed = b;
 			tilesource_update_rgb(tilesource);
 			tilesource_tiles_changed(tilesource);
 		}
@@ -1161,8 +1180,8 @@ tilesource_get_property(GObject *object,
 		g_value_set_boolean(value, tilesource->log);
 		break;
 
-	case PROP_ICC:
-		g_value_set_boolean(value, tilesource->icc);
+	case PROP_COLOUR_MANAGED:
+		g_value_set_boolean(value, tilesource->colour_managed);
 		break;
 
 	case PROP_ACTIVE:
@@ -1333,7 +1352,9 @@ tilesource_class_init(TilesourceClass *class)
 			FALSE,
 			G_PARAM_READWRITE));
 
-	g_object_class_install_property(gobject_class, PROP_ICC,
+	/* Called "icc" for historical reasons.
+	 */
+	g_object_class_install_property(gobject_class, PROP_COLOUR_MANAGED,
 		g_param_spec_boolean("icc",
 			_("icc"),
 			_("ICC"),
@@ -1615,7 +1636,7 @@ tilesource_new_from_iimage(iImage *iimage, int priority)
 		"offset", iimage->view_settings.offset,
 		"falsecolour", iimage->view_settings.falsecolour,
 		"log", iimage->view_settings.log,
-		"icc", iimage->view_settings.icc,
+		"icc", iimage->view_settings.colour_managed,
 		"page", iimage->view_settings.page,
 		"priority", priority,
 		NULL);

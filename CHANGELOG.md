@@ -1,5 +1,7 @@
 ## master
 
+- support CICP colour management in image view window
+
 ## 9.2.3 2026/11/30
 
 - more small fixes for libvips 8.19

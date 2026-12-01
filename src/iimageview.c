@@ -81,7 +81,7 @@ iimageview_apply_view_settings(iImageview *iimageview)
 				"falsecolour", view_settings->falsecolour,
 				"page", view_settings->page,
 				"log", view_settings->log,
-				"icc", view_settings->icc,
+				"icc", view_settings->colour_managed,
 				NULL);
 
 		VIPS_UNREF(tilesource);

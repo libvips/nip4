@@ -173,7 +173,7 @@ typedef struct _Tilesource {
 	double offset;
 	gboolean falsecolour;
 	gboolean log;
-	gboolean icc;
+	gboolean colour_managed;
 
 	/* The current z for image. We need to rebuild the pipeline on z changes.
 	 */

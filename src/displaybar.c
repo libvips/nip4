@@ -105,7 +105,7 @@ displaybar_save_view_settings(Displaybar *displaybar)
 			"page", &view_settings->page,
 			"falsecolour", &view_settings->falsecolour,
 			"log", &view_settings->log,
-			"icc", &view_settings->icc,
+			"icc", &view_settings->colour_managed,
 			"active", &view_settings->active,
 			NULL);
 
@@ -136,7 +136,7 @@ displaybar_apply_view_settings(Displaybar *displaybar)
 				"page", view_settings->page,
 				"falsecolour", view_settings->falsecolour,
 				"log", view_settings->log,
-				"icc", view_settings->icc,
+				"icc", view_settings->colour_managed,
 				"active", TRUE,
 				NULL);
 
