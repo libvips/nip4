@@ -1,6 +1,7 @@
 ## master
 
 - support CICP colour management in image view window
+- fix AUTO intent value
 
 ## 9.2.3 2026/11/30
 
