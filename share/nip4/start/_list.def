@@ -85,9 +85,9 @@ flatten x
     = foldr flat [] x, is_list x
     = x
 {
-    flat x sofar
-        = foldr flat sofar x, is_list x
-        = x : sofar;
+    flat a sofar
+        = foldr flat sofar a, is_list a
+        = a : sofar;
 }
 
 /* foldl fn st l: fold list l from the left with function fn and start st

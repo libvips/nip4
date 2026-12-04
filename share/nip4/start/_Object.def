@@ -17,14 +17,14 @@ check_matrix = [is_matrix, _ "rectangular array of real"];
 check_matrix_display = [Matrix_display.has_value, _ "0|1|2|3"];
 check_image = [is_image, _ "image"];
 check_xy_list = [is_xy_list, _ "list of form [[1, 2], [3, 4], [5, 6], ...]"];
-check_instance name = [is_instanceof name, name];
+check_instance name = [is_instanceof name, _ name];
 check_Image = check_instance "Image";
 check_Matrix = [is_Matrix, _ "Matrix"];
 check_colour_space = [is_colour_space, joinsep "|" Interpretation_3ary.keys];
 check_rectangular = [is_rectangular, _ "rectangular [[*]]"];
 check_Guide = [is_Guide, _ "HGuide|VGuide"];
-check_Colour = check_instance (_ "Colour");
-check_Mark = check_instance (_ "Mark");
+check_Colour = check_instance "Colour";
+check_Mark = check_instance "Mark";
 
 /* Check a set of args to a class. Two members to look at: _check_args and
  * _check_all.
@@ -57,15 +57,15 @@ check_args x
     test_fail x = ! x?0;
 
     // set of failed argcheck indexes
-    badargs = map (extract 1)
-        (filter test_fail (zip2 (map testarg argcheck) [0..]))
+    badargs
+        = map (extract 1) (filter test_fail (zip2 (map testarg argcheck) [0..]))
     {
         testarg [arg, arg_name, [test_fn, arg_type]] = test_fn arg;
     }
 
     // set of failed allcheck indexes
-    badalls = map (extract 1)
-        (filter test_fail (zip2 (map hd allcheck) [0..]));
+    badalls
+        = map (extract 1) (filter test_fail (zip2 (map hd allcheck) [0..]));
 
     // the error message
     message = _ "bad properties for " ++ "\"" ++ x.name ++ "\"\n" ++
@@ -97,7 +97,8 @@ check_args x
     }
 
     // make arg type notes
-    arg_types = joinsep "\n" (map fmt argcheck)
+    arg_types
+        = joinsep "\n" (map fmt argcheck)
     {
         fmt [arg, arg_name, [test_fn, arg_type]]
             = indent ++ arg_name ++ " is of type " ++ arg_type;
