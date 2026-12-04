@@ -2,6 +2,7 @@
 
 - support CICP colour management in image view window
 - fix AUTO intent value
+- reenable error reporting in itext error
 
 ## 9.2.3 2026/11/30
 
