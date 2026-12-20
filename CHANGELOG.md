@@ -1,9 +1,9 @@
 ## master
 
-- support CICP colour management in image view window
+- support CICP and UHDR colour management in image view window
 - fix AUTO intent value
-- reenable error reporting in itext error
 - no transition for next prev image
+- reenable error reporting for itext error
 
 ## 9.2.3 2026/11/30
 
